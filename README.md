@@ -22,4 +22,4 @@ Use Node 24, npm ci, npm run dev or npm run build. Vite bundles all game resourc
 - [Association of Banks in Malaysia — FAQs](https://www.abm.org.my/safe-online-banking/faqs/) covers unsolicited messages, phishing, protecting credentials and calling the bank on the number printed on the card.
 - [ABM — Security tips](https://www.abm.org.my/safe-online-banking/security-tips/) covers password safety and protecting online accounts.
 
-The voice case uses synthetic educational narration. The word meter is a classroom illustration of length, not a security assessment. Never use the sample phrases.
+The voice case uses synthetic educational narration. The final case asks players to choose a unique password for a new email account. All passwords shown are fictional. Never use these examples.

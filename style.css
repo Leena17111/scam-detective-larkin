@@ -377,14 +377,12 @@ small {
   margin: 10px auto;
   font-size: 16px;
 }
-.grid,
-.tiles {
+.grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-.grid button,
-.tiles button {
+.grid button {
   font-size: 16px;
   padding: 5px;
   width: 100%;
@@ -417,20 +415,6 @@ small {
   background: #08736b;
   width: 4px;
   animation: wave 0.65s infinite alternate;
-}
-.p4 p {
-  overflow-wrap: anywhere;
-  min-height: 62px;
-}
-.meter {
-  background: white;
-  height: 12px;
-  overflow: hidden;
-  border-radius: 9px;
-}
-.meter div {
-  height: 100%;
-  transition: 0.35s;
 }
 .results {
   text-align: center;
@@ -684,4 +668,66 @@ button:disabled {
 }
 .gold:disabled {
   filter: grayscale(0.6);
+}
+.seal {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: #0c1731;
+  color: #79f1df;
+  box-shadow: 0 0 0 3px #79f1df55;
+  animation: enter 0.45s;
+}
+.seal svg {
+  width: 44px;
+  height: 44px;
+}
+.seal:has(.lucide-triangle-alert) {
+  color: #ff786b;
+}
+.vault small {
+  font-size: 18px;
+}
+.key {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px;
+  margin: 4px 0;
+  font-size: 15px;
+  line-height: 1.25;
+  background: #10213c;
+}
+.key svg {
+  flex: none;
+  width: 21px;
+}
+.key code {
+  display: block;
+  font: bold 18px monospace;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.key.miss[aria-pressed="true"] {
+  background: #ff998d !important;
+  color: #0c1731;
+}
+@media (max-width: 800px) {
+  .seal {
+    width: 45px;
+    height: 45px;
+  }
+  .seal svg {
+    width: 33px;
+    height: 33px;
+  }
+  .key {
+    padding: 8px;
+  }
+  .key code {
+    font-size: 16px;
+  }
 }

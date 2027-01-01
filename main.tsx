@@ -12,6 +12,8 @@ import {
   PhoneOff,
   Star,
   Lock,
+  KeyRound,
+  Fingerprint,
   Medal,
   TriangleAlert,
   Mail,
@@ -91,7 +93,7 @@ function App() {
     t("Panggilan bank", "Bank call"),
     t("Fikir sebelum kongsi", "Think before you post"),
     t("Suara yang dikenali", "A familiar voice"),
-    t("Cabaran kata laluan", "Password battle"),
+    t("Lindungi e-mel!", "Protect your email!"),
   ];
   const tips = [
     t(
@@ -111,13 +113,35 @@ function App() {
       "AI can copy a voice. Call your brother on his usual number before sending money.",
     ),
     t(
-      "Gabungkan sekurang-kurangnya empat perkataan rawak. Gunakan frasa panjang yang berbeza untuk setiap akaun. Jangan guna contoh ini.",
-      "Combine at least four random words. Use a long, unique phrase for every account. Never reuse this example.",
+      "Gunakan kata laluan yang panjang, rawak dan unik untuk setiap akaun. Simpan dalam pengurus kata laluan.",
+      "Use a long, random password for each account. Keep it unique and store it in a password manager.",
     ),
   ];
-  const words = ["Kaktus", "Orbit", "Mangga", "Batik", "Penyu", "Lilin"],
-    pass = selected.map((n) => words[n]).join("-"),
-    strong = selected.length >= 4;
+  const keys = [
+    [
+      "Q7!vN2#rP9@kT4$x",
+      t("Dijana khas untuk e-mel ini", "Generated just for this email"),
+    ],
+    ["Aina2012!", t("Nama dan tahun lahir Aina", "Aina’s name and birth year")],
+    [
+      "M8@fL3!zB6&jW5#s",
+      t("Sudah digunakan untuk permainan", "Already used for gaming"),
+    ],
+  ];
+  const reasons = [
+    t(
+      "Kata laluan ini sukar diteka dan hanya digunakan untuk e-mel Aina.",
+      "This password is hard to guess and only protects Aina’s email.",
+    ),
+    t(
+      "Nama dan tahun lahir mudah diteka walaupun ditambah tanda seru.",
+      "A name and birth year are easy to guess, even with an exclamation mark.",
+    ),
+    t(
+      "Jika kata laluan permainan bocor, orang lain boleh menggunakannya untuk membuka e-mel Aina.",
+      "If the game leaks its password, someone could use it to open Aina’s email.",
+    ),
+  ];
   const choices = [
     [
       t("Sekat dan laporkan", "Block and report"),
@@ -590,29 +614,50 @@ function App() {
                   </>
                 ) : (
                   <>
-                    <Lock size={43} />
-                    <p>{pass || "••••••••"}</p>
-                    <div className="meter">
-                      <div
-                        style={{
-                          width: Math.min(100, selected.length * 25) + "%",
-                          background: strong ? "#188367" : "#db643b",
-                        }}
-                      />
-                    </div>
-                    <small>
-                      {strong ? t("Kuat", "Strong") : t("Lemah", "Weak")} ·{" "}
-                      {pass.length} {t("aksara", "characters")}
-                    </small>
-                    <div className="tiles">
-                      {words.map((w, j) => (
+                    <div className="vault">
+                      <div className="seal" key={done ? "done" : "open"}>
+                        {done ? (
+                          ok ? (
+                            <ShieldCheck />
+                          ) : (
+                            <TriangleAlert />
+                          )
+                        ) : (
+                          <Fingerprint />
+                        )}
+                      </div>
+                      <small>
+                        {t("E-mel baharu Aina", "Aina’s new email")}
+                      </small>
+                      {order.map((j) => (
                         <button
-                          disabled={done}
-                          aria-pressed={selected.includes(j)}
                           key={j}
-                          onClick={() => toggle(j)}
+                          className={
+                            "key " +
+                            (done && j === 0
+                              ? "yes"
+                              : done && selected[0] === j
+                                ? "miss"
+                                : "")
+                          }
+                          disabled={done}
+                          aria-pressed={selected[0] === j}
+                          onClick={() => {
+                            pick([j]);
+                            if (sound) ding(740);
+                          }}
                         >
-                          {w}
+                          {done && j === 0 ? (
+                            <Check />
+                          ) : done && selected[0] === j ? (
+                            <X />
+                          ) : (
+                            <KeyRound />
+                          )}
+                          <span>
+                            <code>{keys[j][0]}</code>
+                            {keys[j][1]}
+                          </span>
                         </button>
                       ))}
                     </div>
@@ -628,6 +673,7 @@ function App() {
                         ? t("Tepat sekali!", "Well spotted!")
                         : t("Hampir berjaya!", "Good try!")}
                     </strong>
+                    {i === 4 && <p>{reasons[selected[0]]}</p>}
                     <p>{tips[i]}</p>
                     <button className="gold" onClick={() => start(i + 1)}>
                       {i === 4
@@ -655,8 +701,8 @@ function App() {
                           "What if the voice sounds like your brother?",
                         ),
                         t(
-                          "Pilih sekurang-kurangnya 4 perkataan untuk membina frasa laluan yang kuat.",
-                          "Pick at least 4 words to build a strong passphrase.",
+                          "Kata laluan manakah paling selamat untuk e-mel baharu Aina? Pilih satu pada telefon.",
+                          "Which password is safest for Aina’s new email? Choose one on the phone.",
                         ),
                       ][i]
                     }
@@ -685,11 +731,11 @@ function App() {
                         i === 2
                           ? selected.length === 2 &&
                               selected.every((j) => j % 2)
-                          : strong,
+                          : selected[0] === 0,
                       )
                     }
                   >
-                    {check}
+                    {i === 4 ? t("Kunci akaun", "Lock account") : check}
                   </button>
                 )}
               </article>
